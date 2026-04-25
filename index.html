@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salaysay: A Digital Museum of Filipino Art and Identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
+            serif: ["Cormorant Garamond", "Georgia", "Cambria", "Times New Roman", "serif"]
+          },
+          colors: {
+            museum: {
+              ivory: "#f6f0e5",
+              paper: "#fbf8f1",
+              ink: "#0b0907",
+              charcoal: "#17120e",
+              gold: "#c89b4f",
+              amber: "#e6c27a",
+              ember: "#8f3f2b",
+              moss: "#41533b"
+            }
+          },
+          boxShadow: {
+            museum: "0 30px 80px rgba(0,0,0,0.32)",
+            glow: "0 0 40px rgba(200,155,79,0.22)"
+          },
+          keyframes: {
+            slowZoom: {
+              "0%": { transform: "scale(1.05) translate3d(0,0,0)" },
+              "100%": { transform: "scale(1.14) translate3d(-1.5%, -1%, 0)" }
+            },
+            lineDrop: {
+              "0%": { transform: "translateY(-100%)", opacity: "0" },
+              "25%": { opacity: "1" },
+              "100%": { transform: "translateY(130%)", opacity: "0" }
+            },
+            softPulse: {
+              "0%, 100%": { opacity: "0.42" },
+              "50%": { opacity: "0.9" }
+            }
+          },
+          animation: {
+            slowZoom: "slowZoom 22s ease-in-out infinite alternate",
+            lineDrop: "lineDrop 1.8s ease-in-out infinite",
+            softPulse: "softPulse 3.6s ease-in-out infinite"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-museum-ink text-museum-paper antialiased selection:bg-museum-gold selection:text-museum-ink">
+  <header id="site-header" class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-museum-ink/[0.45] backdrop-blur-2xl transition duration-500">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8" aria-label="Primary navigation">
+      <a href="#home" class="nav-link flex items-center gap-3 text-white" data-section="home" aria-label="Back to exhibit hero">
+        <span class="grid h-9 w-9 place-items-center rounded-full border border-museum-gold/[0.55] bg-white/5 font-serif text-lg font-semibold text-museum-amber shadow-glow">SL</span>
+        <span class="hidden text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/[0.78] sm:inline">Salaysay</span>
+      </a>
+
+      <div class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.055] p-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/[0.62] shadow-2xl shadow-black/20 lg:flex">
+        <a href="#curatorial" class="nav-link rounded-full px-4 py-2.5 transition duration-300 hover:bg-white/10 hover:text-white" data-section="curatorial">Statement</a>
+        <a href="#introduction" class="nav-link rounded-full px-4 py-2.5 transition duration-300 hover:bg-white/10 hover:text-white" data-section="introduction">Introduction</a>
+        <a href="#gallery" class="nav-link rounded-full px-4 py-2.5 transition duration-300 hover:bg-white/10 hover:text-white" data-section="gallery">Gallery</a>
+        <a href="#timeline" class="nav-link rounded-full px-4 py-2.5 transition duration-300 hover:bg-white/10 hover:text-white" data-section="timeline">Timeline</a>
+        <a href="#reflections" class="nav-link rounded-full px-4 py-2.5 transition duration-300 hover:bg-white/10 hover:text-white" data-section="reflections">Reflections</a>
+        <a href="#references" class="nav-link rounded-full px-4 py-2.5 transition duration-300 hover:bg-white/10 hover:text-white" data-section="references">References</a>
+      </div>
+
+      <button id="mobile-menu-button" type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/[0.15] bg-white/[0.065] text-white transition duration-300 hover:border-museum-gold/70 hover:bg-museum-gold/[0.15] lg:hidden" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="relative block h-4 w-5">
+          <span class="hamburger-line absolute left-0 top-0 h-px w-5 bg-current transition duration-300"></span>
+          <span class="hamburger-line absolute left-0 top-2 h-px w-5 bg-current transition duration-300"></span>
+          <span class="hamburger-line absolute bottom-0 left-0 h-px w-5 bg-current transition duration-300"></span>
+        </span>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-museum-ink/95 px-5 pb-5 pt-2 backdrop-blur-2xl lg:hidden">
+      <div class="grid gap-1 text-sm font-semibold uppercase tracking-[0.18em] text-white/70">
+        <a href="#curatorial" class="mobile-nav-link rounded-xl px-4 py-3 transition duration-300 hover:bg-white/10 hover:text-white">Statement</a>
+        <a href="#introduction" class="mobile-nav-link rounded-xl px-4 py-3 transition duration-300 hover:bg-white/10 hover:text-white">Introduction</a>
+        <a href="#gallery" class="mobile-nav-link rounded-xl px-4 py-3 transition duration-300 hover:bg-white/10 hover:text-white">Gallery</a>
+        <a href="#timeline" class="mobile-nav-link rounded-xl px-4 py-3 transition duration-300 hover:bg-white/10 hover:text-white">Timeline</a>
+        <a href="#reflections" class="mobile-nav-link rounded-xl px-4 py-3 transition duration-300 hover:bg-white/10 hover:text-white">Reflections</a>
+        <a href="#references" class="mobile-nav-link rounded-xl px-4 py-3 transition duration-300 hover:bg-white/10 hover:text-white">References</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="overflow-hidden">
+    <section id="home" class="relative min-h-[100svh] overflow-hidden bg-museum-ink text-white">
+      <div id="hero-art" class="absolute inset-0 bg-[url('images/spoliarium.jpg')] bg-cover bg-center opacity-62 animate-slowZoom"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_55%_42%,rgba(200,155,79,0.18),transparent_30%),linear-gradient(90deg,rgba(6,4,2,0.98)_0%,rgba(6,4,2,0.78)_38%,rgba(6,4,2,0.34)_100%)]"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-museum-ink via-museum-ink/[0.44] to-museum-ink/[0.76]"></div>
+      <div class="absolute inset-x-5 top-24 h-px bg-gradient-to-r from-transparent via-museum-gold/[0.45] to-transparent sm:inset-x-10"></div>
+
+      <div class="relative mx-auto flex min-h-[100svh] max-w-7xl items-end px-5 pb-16 pt-32 sm:px-8 sm:pb-20 lg:pb-24">
+        <div class="grid w-full gap-12 lg:grid-cols-[1.05fr_0.55fr] lg:items-end">
+          <div class="max-w-5xl" data-reveal>
+            <p class="mb-7 inline-flex rounded-full border border-museum-gold/[0.35] bg-museum-gold/10 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-museum-amber">
+              Virtual Exhibit · Philippine Art Heritage · 5 Selected Works
+            </p>
+            <h1 class="font-serif text-5xl font-semibold leading-[0.86] tracking-tight text-white sm:text-7xl lg:text-[8.5rem]">
+              Salaysay:
+              <span class="block text-white/[0.82]">A Digital Museum</span>
+              <span class="block text-white/[0.78]">of Filipino Art</span>
+              <span class="block text-white/[0.74]">and Identity</span>
+            </h1>
+            <p class="mt-8 max-w-3xl text-base leading-8 text-white/[0.73] sm:text-xl sm:leading-9">
+              This exhibit brings together key works by Filipino masters Juan Luna, Félix Resurrección Hidalgo, Vicente Manansala, and Simón Flores y de la Rosa to explore how Filipino identity has been shaped through history, daily life, and artistic expression.
+            </p>
+            <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a href="#gallery" class="inline-flex items-center justify-center rounded-full bg-museum-paper px-7 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-museum-ink shadow-museum transition duration-300 hover:-translate-y-1 hover:bg-museum-amber">
+                Explore Gallery
+              </a>
+              <a href="#timeline" class="inline-flex items-center justify-center rounded-full border border-white/[0.18] bg-white/[0.065] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-white backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-museum-gold/[0.65] hover:bg-museum-gold/[0.14]">
+                View Timeline
+              </a>
+            </div>
+          </div>
+
+          <aside class="hidden rounded-2xl border border-white/[0.12] bg-white/[0.055] p-6 text-white/[0.76] shadow-museum backdrop-blur-xl lg:block" data-reveal>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <p class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-museum-amber">Archive Scope</p>
+              <span class="h-2 w-2 rounded-full bg-museum-gold animate-softPulse"></span>
+            </div>
+            <dl class="mt-6 grid gap-5 text-sm">
+              <div>
+                <dt class="text-white/[0.42]">Period</dt>
+                <dd class="mt-1 font-medium text-white">1884 to 1960s</dd>
+              </div>
+              <div>
+                <dt class="text-white/[0.42]">Themes</dt>
+                <dd class="mt-1 font-medium text-white">Struggle, Daily Life, Cultural Transformation</dd>
+              </div>
+              <div>
+                <dt class="text-white/[0.42]">Featured Masters</dt>
+                <dd class="mt-1 font-medium text-white">Luna, Hidalgo, Manansala, Flores</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+
+      <a href="#curatorial" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-white/[0.55] transition duration-300 hover:text-white md:flex" aria-label="Scroll to curatorial statement">
+        <span>Scroll</span>
+        <span class="relative h-12 w-px overflow-hidden bg-white/20">
+          <span class="absolute inset-x-0 top-0 h-5 bg-museum-gold animate-lineDrop"></span>
+        </span>
+      </a>
+    </section>
+
+    <section id="curatorial" class="scroll-mt-24 bg-museum-ink px-5 py-24 text-white sm:px-8 lg:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[0.34fr_1fr] lg:gap-20">
+          <div class="border-t border-museum-gold/[0.45] pt-6" data-reveal>
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-museum-gold">01 · Curatorial Statement</p>
+            <p class="mt-8 max-w-xs font-serif text-3xl leading-tight text-white/70">Art becomes a mirror of society.</p>
+          </div>
+          <div data-reveal>
+            <blockquote class="max-w-5xl font-serif text-5xl font-semibold leading-[0.96] tracking-tight text-white sm:text-7xl">
+              Oppression, resilience, and hope are held in the same frame.
+            </blockquote>
+            <div class="mt-12 grid gap-8 border-l border-museum-gold/[0.35] pl-6 text-base leading-8 text-white/70 sm:pl-10 sm:text-lg sm:leading-9 lg:grid-cols-3">
+              <p>This exhibit explores the theme of Filipino identity through struggle, daily life, and cultural transformation. Spanning works from the Spanish colonial period to modernism, it brings together paintings that reveal both the extraordinary and the ordinary experiences of Filipinos.</p>
+              <p>The artworks were selected to show a range of perspectives: from the dramatic historical narratives of Spoliarium and The Assassination of Governor Bustamante, to the intimate glimpses of everyday life in Alimentando Pollos, and the modern reinterpretation of Filipino values in Masaganang Ani and The Parisian Life. Together, they trace how artists used their craft to respond to colonial influence, social realities, and evolving national identity.</p>
+              <p>Through this collection, viewers are invited to understand how art becomes a mirror of society—reflecting oppression, resilience, and hope. The exhibit aims to evoke both reflection and connection, encouraging viewers to see how Filipino identity has been shaped not only by grand historical events but also by quiet, everyday moments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="introduction" class="scroll-mt-24 bg-museum-paper px-5 py-24 text-museum-ink sm:px-8 lg:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div class="relative" data-reveal>
+            <div class="absolute -left-6 -top-6 hidden h-full w-full rounded-2xl border border-museum-gold/30 lg:block"></div>
+            <div class="relative overflow-hidden rounded-2xl bg-museum-ink shadow-museum">
+              <img src="images/parisian-life.jpg" alt="The Parisian Life by Juan Luna" class="h-[28rem] w-full object-cover opacity-88 transition duration-700 hover:scale-105 sm:h-[34rem]" />
+              <div class="absolute inset-0 bg-gradient-to-t from-museum-ink via-transparent to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-7">
+                <p class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-museum-amber">Modernity · Exile · Belonging</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:pl-8" data-reveal>
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-museum-ember">02 · Introduction</p>
+            <h2 class="mt-5 font-serif text-5xl font-semibold leading-none tracking-tight text-museum-ink sm:text-7xl">A visual language of nationhood.</h2>
+            <p class="mt-8 text-lg leading-9 text-neutral-700">
+              This exhibit brings together key works by Filipino masters Juan Luna, Félix Resurrección Hidalgo, Vicente Manansala, and Simón Flores y de la Rosa to explore how Filipino identity has been shaped through history, daily life, and artistic expression. Spanning from the Spanish colonial period to modern art, the selected works reveal how painters used visual language to respond to oppression, celebrate culture, and document lived experiences.
+            </p>
+            <div class="mt-10 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-neutral-200 bg-white/70 p-5 shadow-lg shadow-neutral-900/5">
+                <p class="font-serif text-4xl font-semibold text-museum-ember">5</p>
+                <p class="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">Selected Works</p>
+              </div>
+              <div class="rounded-2xl border border-neutral-200 bg-white/70 p-5 shadow-lg shadow-neutral-900/5">
+                <p class="font-serif text-4xl font-semibold text-museum-ember">4</p>
+                <p class="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">Filipino Masters</p>
+              </div>
+              <div class="rounded-2xl border border-neutral-200 bg-white/70 p-5 shadow-lg shadow-neutral-900/5">
+                <p class="font-serif text-4xl font-semibold text-museum-ember">3</p>
+                <p class="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">Core Themes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="description" class="scroll-mt-24 bg-[#eee5d7] px-5 py-24 text-museum-ink sm:px-8 lg:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+          <article class="rounded-2xl bg-museum-ink p-8 text-white shadow-museum sm:p-12 lg:p-16" data-reveal>
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-museum-gold">03 · Description</p>
+            <h2 class="mt-5 max-w-3xl font-serif text-5xl font-semibold leading-none tracking-tight sm:text-7xl">Filipino life in transition.</h2>
+            <div class="mt-10 grid gap-8 text-base leading-8 text-white/70 sm:text-lg sm:leading-9 lg:grid-cols-2">
+              <p>The exhibit is organized around the idea of Filipino life in transition. Historical paintings such as Spoliarium and El Asesinato del Gobernador Bustamante present dramatic scenes of violence, power, and colonial tension, reflecting the struggles of Filipinos under Spanish rule. These works contrast with more intimate depictions of everyday life, such as Alimentando Pollos, which highlights rural simplicity and domestic routines.</p>
+              <p>Modern works like Masaganang Ani and The Parisian Life expand the narrative by showing Filipino identity in new contexts—postwar optimism, urban modernity, and exposure to global culture. Together, these artworks show the evolution of Filipino visual art from historical commentary to reflections of everyday dignity and cultural hybridity.</p>
+            </div>
+          </article>
+          <aside class="grid gap-5" data-reveal>
+            <div class="overflow-hidden rounded-2xl shadow-museum">
+              <img src="images/bustamante.jpg" alt="El Asesinato del Gobernador Bustamante by Félix Resurrección Hidalgo" class="h-72 w-full object-cover transition duration-700 hover:scale-105 lg:h-full" />
+            </div>
+            <div class="rounded-2xl border border-museum-gold/[0.35] bg-museum-paper p-7 shadow-xl shadow-neutral-900/10">
+              <p class="font-serif text-3xl leading-tight text-museum-ink">Historical violence, rural tenderness, and modern hybridity shape one continuous archive.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="scroll-mt-24 bg-museum-ink px-5 py-24 text-white sm:px-8 lg:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 grid gap-8 lg:grid-cols-[0.9fr_1fr] lg:items-end">
+          <div data-reveal>
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-museum-gold">04 · Gallery</p>
+            <h2 class="mt-5 font-serif text-6xl font-semibold leading-none tracking-tight sm:text-8xl">Selected Works</h2>
+          </div>
+          <div data-reveal>
+            <p class="max-w-2xl text-base leading-8 text-white/[0.64] sm:text-lg">A curated sequence of historical, domestic, and modern scenes tracing the evolving form of Filipino identity.</p>
+            <div id="gallery-filters" class="mt-7 flex flex-wrap gap-3" aria-label="Filter artworks"></div>
+          </div>
+        </div>
+        <div id="gallery-grid" class="grid auto-rows-[24rem] gap-5 transition duration-500 sm:grid-cols-2 sm:auto-rows-[25rem] lg:grid-cols-4 lg:auto-rows-[18rem]"></div>
+      </div>
+    </section>
+
+    <section id="timeline" class="scroll-mt-24 bg-museum-paper px-5 py-24 text-museum-ink sm:px-8 lg:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-14 max-w-4xl" data-reveal>
+          <p class="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-museum-ember">05 · Chronology</p>
+          <h2 class="mt-5 font-serif text-5xl font-semibold leading-none tracking-tight sm:text-7xl">An interactive timeline of identity in motion.</h2>
+        </div>
+        <div id="timeline-list" class="relative grid gap-5 lg:grid-cols-5"></div>
+      </div>
+    </section>
+
+    <section id="reflections" class="scroll-mt-24 bg-[#120f0c] px-5 py-24 text-white sm:px-8 lg:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+          <div data-reveal>
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-museum-gold">06 · Reflections</p>
+            <h2 class="mt-5 font-serif text-5xl font-semibold leading-none tracking-tight sm:text-7xl">History is not only remembered. It is continuously reimagined.</h2>
+            <div class="mt-10 space-y-7 text-lg leading-9 text-white/[0.68]">
+              <p>Viewing these works together reveals that Filipino art is not only about beauty or technique, but also about memory and meaning. The dramatic historical paintings remind us of injustice and struggle, while the quieter scenes of daily life emphasize resilience and continuity. Meanwhile, modern interpretations show how identity continues to adapt without losing its roots.</p>
+              <p>Ultimately, the exhibit encourages reflection on how history is seen through art. It asks viewers to consider how suffering, labor, and everyday life all contribute to a shared national story. These paintings do not only document the past—they invite us to understand how identity is continuously formed, remembered, and reimagined.</p>
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2" data-reveal>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.055] p-7 shadow-museum backdrop-blur">
+              <p class="font-serif text-4xl font-semibold text-museum-amber">Struggle</p>
+              <p class="mt-4 text-sm leading-7 text-white/[0.58]">Historical paintings expose power, violence, injustice, and the cost of dignity under colonial rule.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.055] p-7 shadow-museum backdrop-blur">
+              <p class="font-serif text-4xl font-semibold text-museum-amber">Daily Life</p>
+              <p class="mt-4 text-sm leading-7 text-white/[0.58]">Domestic routines and rural labor become quiet records of care, continuity, and survival.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.055] p-7 shadow-museum backdrop-blur">
+              <p class="font-serif text-4xl font-semibold text-museum-amber">Transformation</p>
+              <p class="mt-4 text-sm leading-7 text-white/[0.58]">Modernism and global exposure reshape Filipino identity without severing it from lived roots.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.055] p-7 shadow-museum backdrop-blur">
+              <p class="font-serif text-4xl font-semibold text-museum-amber">Identity</p>
+              <p class="mt-4 text-sm leading-7 text-white/[0.58]">The national story emerges through suffering, labor, observation, memory, and imagination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="references" class="scroll-mt-24 bg-museum-ink px-5 py-24 text-white sm:px-8 lg:py-32">
+      <div class="mx-auto max-w-5xl">
+        <div class="mb-10" data-reveal>
+          <p class="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-museum-gold">07 · References</p>
+          <h2 class="mt-5 font-serif text-5xl font-semibold leading-none tracking-tight sm:text-7xl">Source archive.</h2>
+          <p class="mt-6 max-w-2xl text-sm leading-7 text-white/[0.55]">References are organized by artwork for a cleaner archive-style reading experience.</p>
+        </div>
+        <div id="reference-accordion" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="artwork-modal" class="pointer-events-none fixed inset-0 z-50 bg-museum-ink/0 p-0 opacity-0 backdrop-blur-0 transition duration-500 sm:p-3" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-panel" class="h-[100dvh] w-full scale-[0.985] overflow-hidden bg-museum-ink text-white opacity-0 shadow-museum transition duration-500 sm:h-[calc(100dvh-1.5rem)] sm:rounded-2xl">
+      <div class="grid h-full lg:grid-cols-[1.12fr_0.88fr]">
+        <div class="relative min-h-[38vh] overflow-hidden bg-black lg:min-h-0">
+          <img id="modal-image" src="" alt="" class="h-full w-full object-contain transition duration-700" />
+          <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-museum-ink/[0.82] via-transparent to-museum-ink/20 lg:bg-gradient-to-r lg:from-transparent lg:to-museum-ink/[0.28]"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
+            <div>
+              <p id="modal-counter" class="text-[0.68rem] font-bold uppercase tracking-[0.24em] text-museum-amber"></p>
+              <p id="modal-mobile-title" class="mt-2 max-w-2xl font-serif text-3xl font-semibold leading-none text-white sm:text-5xl lg:hidden"></p>
+              <p id="modal-mobile-artist" class="mt-2 text-sm text-white/[0.66] lg:hidden"></p>
+            </div>
+            <div class="hidden gap-3 sm:flex">
+              <button id="modal-prev" type="button" class="grid h-12 w-12 place-items-center rounded-full border border-white/[0.15] bg-white/10 text-2xl text-white backdrop-blur-xl transition duration-300 hover:-translate-x-1 hover:border-museum-gold/70 hover:bg-museum-gold/20" aria-label="Previous artwork">‹</button>
+              <button id="modal-next" type="button" class="grid h-12 w-12 place-items-center rounded-full border border-white/[0.15] bg-white/10 text-2xl text-white backdrop-blur-xl transition duration-300 hover:translate-x-1 hover:border-museum-gold/70 hover:bg-museum-gold/20" aria-label="Next artwork">›</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="flex min-h-0 flex-col border-t border-white/10 bg-[#120f0c] lg:border-l lg:border-t-0">
+          <div class="flex items-start justify-between gap-5 border-b border-white/10 p-5 sm:p-8">
+            <div class="hidden lg:block">
+              <p class="text-[0.68rem] font-bold uppercase tracking-[0.26em] text-museum-gold">Artwork Viewer</p>
+              <h3 id="modal-title" class="mt-3 font-serif text-5xl font-semibold leading-none tracking-tight text-white"></h3>
+              <p id="modal-artist" class="mt-3 text-sm font-medium text-white/[0.58]"></p>
+            </div>
+            <div class="lg:hidden">
+              <p class="text-[0.68rem] font-bold uppercase tracking-[0.26em] text-museum-gold">Artwork Viewer</p>
+            </div>
+            <button id="modal-close" type="button" class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/[0.15] bg-white/[0.08] text-3xl leading-none text-white transition duration-300 hover:rotate-90 hover:border-museum-gold/70 hover:bg-museum-gold/20" aria-label="Close artwork modal">
+              &times;
+            </button>
+          </div>
+
+          <div class="flex gap-3 border-b border-white/10 px-5 py-4 sm:hidden">
+            <button id="modal-prev-mobile" type="button" class="flex-1 rounded-full border border-white/[0.15] bg-white/[0.08] px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white/[0.72]">Prev</button>
+            <button id="modal-next-mobile" type="button" class="flex-1 rounded-full border border-white/[0.15] bg-white/[0.08] px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white/[0.72]">Next</button>
+          </div>
+
+          <div class="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8">
+            <dl class="grid gap-3 text-sm sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/10 bg-white/[0.045] p-4">
+                <dt class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white/[0.35]">Date</dt>
+                <dd id="modal-date" class="mt-2 text-white/[0.84]"></dd>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.045] p-4">
+                <dt class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white/[0.35]">Location</dt>
+                <dd id="modal-location" class="mt-2 text-white/[0.84]"></dd>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.045] p-4 sm:col-span-2">
+                <dt class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white/[0.35]">Medium</dt>
+                <dd id="modal-medium" class="mt-2 text-white/[0.84]"></dd>
+              </div>
+            </dl>
+
+            <p id="modal-caption" class="mt-8 border-l border-museum-gold/[0.45] pl-5 font-serif text-3xl leading-tight text-white sm:text-4xl"></p>
+
+            <div id="modal-tabs" class="mt-8 flex gap-2 overflow-x-auto pb-2" aria-label="Artwork detail sections"></div>
+            <div id="modal-tab-content" class="mt-5 rounded-2xl border border-white/10 bg-white/[0.045] p-6 text-base leading-8 text-white/[0.68]"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="hidden pointer-events-auto scale-100 scale-[0.99] opacity-100 opacity-75 opacity-[0.35] translate-y-1 translate-y-8 blur-0 blur-[2px] border-white/[0.12] border-museum-gold/70 bg-museum-ink/95 text-museum-gold text-white/60 shadow-black/30"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
